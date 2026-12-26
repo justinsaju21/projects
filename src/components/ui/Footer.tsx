@@ -7,7 +7,7 @@ import { Github, Linkedin, Instagram, Mail, Heart } from "lucide-react";
 const socialLinks = [
     { href: "https://github.com/justinsaju21", icon: Github, label: "GitHub" },
     { href: "https://www.linkedin.com/in/justin-jacob-saju-742b28270/", icon: Linkedin, label: "LinkedIn" },
-    { href: "https://instagram.com/justinnnn_21", icon: Instagram, label: "Instagram" },
+    { href: "https://instagram.com/justinnnn_210", icon: Instagram, label: "Instagram" },
     { href: "mailto:justinsaju21@gmail.com", icon: Mail, label: "Email" },
 ];
 
@@ -106,7 +106,7 @@ export function Footer() {
                         <ul className="space-y-3">
                             <li>
                                 <a
-                                    href="https://justinsaju.me"
+                                    href="https://justinsaju.in"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     style={{ color: 'var(--text-secondary)', fontSize: 14 }}
@@ -117,7 +117,7 @@ export function Footer() {
                             </li>
                             <li>
                                 <a
-                                    href="https://blog.justinsaju.me"
+                                    href="https://blogs.justinsaju.in"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     style={{ color: 'var(--text-secondary)', fontSize: 14 }}
@@ -128,7 +128,7 @@ export function Footer() {
                             </li>
                             <li>
                                 <a
-                                    href="https://portfolio.justinsaju.me"
+                                    href="https://justinsaju.in"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     style={{ color: 'var(--text-secondary)', fontSize: 14 }}

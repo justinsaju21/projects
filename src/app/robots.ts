@@ -6,6 +6,6 @@ export default function robots(): MetadataRoute.Robots {
             userAgent: '*',
             allow: '/',
         },
-        sitemap: 'https://projects.justinsaju.me/sitemap.xml',
+        sitemap: 'https://projects.justinsaju.in/sitemap.xml',
     }
 }

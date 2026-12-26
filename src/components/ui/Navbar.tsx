@@ -11,7 +11,7 @@ const navLinks = [
   { href: "/", label: "Home" },
   { href: "/#projects", label: "Projects" },
   { href: "/author", label: "Authors" },
-  { href: "https://justinsaju.me", label: "Gateway" },
+  { href: "https://justinsaju.in", label: "Gateway" },
 ];
 
 export function Navbar() {
@@ -159,7 +159,7 @@ export function Navbar() {
               </Link>
             ))}
             <a
-              href="https://justinsaju.me"
+              href="https://justinsaju.in"
               onClick={() => setMobileMenuOpen(false)}
               style={{ color: "var(--text-primary)" }}
               className="text-2xl font-semibold hover:opacity-70 transition-opacity"

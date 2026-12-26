@@ -25,7 +25,7 @@ export async function sendApprovalEmail({
   projectTitle: string
   projectSlug: string
 }): Promise<void> {
-  const viewUrl = `${SITE_URL}/projects/${projectSlug}`
+  const viewUrl = `${SITE_URL}/project/${projectSlug}`
   const hubUrl = `${SITE_URL}`
 
   const html = `

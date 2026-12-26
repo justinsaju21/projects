@@ -16,7 +16,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "ECHO Projects | Justin Jacob Saju",
     description: "Explore my portfolio of VLSI designs, embedded systems, virtual labs, and web applications.",
-    url: "https://projects.justinsaju.me",
+    url: "https://projects.justinsaju.in",
     siteName: "ECHO Projects",
     type: "website",
   },

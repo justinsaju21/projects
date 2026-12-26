@@ -16,8 +16,12 @@ export const revalidate = 1800;
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
+  const decodedSlug = decodeURIComponent(slug);
   const projects = await getProjects();
-  const project = projects.find((p) => p.slug === slug);
+  const project =
+    projects.find((p) => p.slug === decodedSlug) ||
+    projects.find((p) => p.slug.toLowerCase() === decodedSlug.toLowerCase()) ||
+    projects.find((p) => p.slug.startsWith(`${decodedSlug}-`));
 
   if (!project) return { title: "Not Found" };
 
@@ -29,8 +33,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProjectPage({ params }: Props) {
   const { slug } = await params;
+  const decodedSlug = decodeURIComponent(slug);
   const projects = await getProjects();
-  const project = projects.find((p) => p.slug === slug);
+  const project =
+    projects.find((p) => p.slug === decodedSlug) ||
+    projects.find((p) => p.slug.toLowerCase() === decodedSlug.toLowerCase()) ||
+    projects.find((p) => p.slug.startsWith(`${decodedSlug}-`));
 
   if (!project) {
     notFound();
@@ -121,15 +129,22 @@ export default async function ProjectPage({ params }: Props) {
         <AdBanner slot="project-middle" className="mt-12 mb-8" />
 
         {(project.external || project.streamlit || project.tinkercad) && (() => {
-          let iframeUrl = project.streamlit || project.tinkercad || project.external || '';
-          
-          // Streamlit apps require ?embed=true for iframes
-          if (iframeUrl.includes('streamlit.app') || iframeUrl.includes('share.streamlit.io')) {
-            const urlObj = new URL(iframeUrl);
-            if (!urlObj.searchParams.has('embed')) {
-              urlObj.searchParams.set('embed', 'true');
-              iframeUrl = urlObj.toString();
+          const rawUrl = (project.streamlit || project.tinkercad || project.external || '').trim();
+          const cleanedUrl = rawUrl.split('](')[0].replace(/[)\]"]+$/, '');
+          const normalizedUrl = /^https?:\/\//i.test(cleanedUrl) ? cleanedUrl : `https://${cleanedUrl}`;
+          let iframeUrl = normalizedUrl;
+
+          try {
+            const urlObj = new URL(normalizedUrl);
+            // Streamlit apps require ?embed=true for iframes
+            if (urlObj.hostname.includes('streamlit.app') || urlObj.hostname.includes('share.streamlit.io')) {
+              if (!urlObj.searchParams.has('embed')) {
+                urlObj.searchParams.set('embed', 'true');
+              }
             }
+            iframeUrl = urlObj.toString();
+          } catch {
+            return null;
           }
 
           return (
