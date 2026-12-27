@@ -115,7 +115,35 @@ export default async function ProjectPage({ params }: Props) {
 
         <div className="prose prose-invert prose-lg max-w-none prose-headings:text-[var(--text-primary)] prose-p:text-[var(--text-secondary)] prose-strong:text-white prose-li:text-[var(--text-secondary)] prose-blockquote:text-[var(--text-muted)] prose-blockquote:border-l-[var(--border)] prose-a:text-blue-400 hover:prose-a:text-blue-300 transition-colors" style={{ color: 'var(--text-secondary)' }}>
           {project.content ? (
-            <ReactMarkdown remarkPlugins={[remarkGfm]}>
+            <ReactMarkdown
+              remarkPlugins={[remarkGfm]}
+              components={{
+                img: ({ src, alt }) => (
+                  <figure className="not-prose my-8">
+                    <div
+                      className="overflow-hidden rounded-2xl border p-2"
+                      style={{ borderColor: 'var(--border)', background: 'var(--bg-tertiary)' }}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={src || ''}
+                        alt={alt || project.title}
+                        loading="lazy"
+                        className="mx-auto block h-auto max-h-[540px] w-full rounded-xl object-contain"
+                      />
+                    </div>
+                    {alt && (
+                      <figcaption
+                        className="mt-2.5 text-center text-xs"
+                        style={{ color: 'var(--text-muted)' }}
+                      >
+                        {alt}
+                      </figcaption>
+                    )}
+                  </figure>
+                ),
+              }}
+            >
               {project.content}
             </ReactMarkdown>
           ) : (
